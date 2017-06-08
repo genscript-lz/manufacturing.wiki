@@ -1,4 +1,31 @@
-@Id
+package com.genscript.gsscm.manufacture.entity;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.Date;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import org.apache.commons.lang.builder.ToStringBuilder;
+
+import com.genscript.core.orm.hibernate.BaseEntity;
+
+@Entity
+@Table(name = "work_order_lot", catalog = "manufacturing")
+public class WorkOrderLot extends BaseEntity implements Serializable {
+
+    /**
+	 * 
+	 */
+    private static final long serialVersionUID = -398251487446715089L;
+
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
@@ -238,3 +265,5 @@
     public void setModifyDateStr(String modifyDateStr) {
         this.modifyDateStr = modifyDateStr;
     }
+
+}
